@@ -36,6 +36,141 @@
     * https://youtu.be/LpeCxLApHNY 
 
 ### Meeting minutes
+#### Agenda Sept. 10
+*   Ted: Working with Peter on the metadata validation 
+    *   Today:
+        *   Continuing to work on meta data validation
+        *   Adjusting validators to be okay with both target/non-target file validation
+        *   Keeping to that scope in this pull request
+            *   Follow up issue for expanding getters
+        *   Question: Intersection between role db and metadata getters
+            *   We could grab directly from validated meta data or have the role db do that? 
+*   Mike: Re: TUF - still trying to get the Composer plugin operational with the basic static Composer and TUF repository 
+    *   Got sidetracked yesterday with an unrelated feature request for Composer
+    *   Today:
+        *   Finishing up first Composer plugin implementation 
+        *   Pass it off/review with David to look at the cloud functions for a real tough repo proxy for Composer
+*   David: Got in the fixture changes and the script to tear-down and set up a fresh repo locally - with all properties we want to express 
+    *   Our tests are already using the updated fixtures at least to the extent we were for previous fixtures
+    *   Chatted about mapping the operations for Composer 2 to rely on TUF as source of trust
+        *   Today:
+            *   Carrying forward the torch on Composer and TUF trust conversation
+*   Jess: Haven't done too much since yesterday afternoon - PR 18 got merged which is great 
+    *   Today:
+        *   Would like to also sit in on the Composer plugin 
+        *   @Tim: Can you share the recordings? 
+*   Neil: Got python environment running and ran test fixtures to get an idea of what might be needed server side - did a small PR for test fixtures
+    *   Today: 
+        *   Researching whether other server-projects in python land exist that we could use to jump-start this project
+            *   PyPI
+                *   Spec [PEP 458 -- Secure PyPI downloads with signed repository metadata](https://www.python.org/dev/peps/pep-0458/)
+                    *   Includes key management processes
+                *   Plan [Roadmap update for TUF support · Issue #5247 · pypa/warehouse](https://github.com/pypa/warehouse/issues/5247)
+                    *   Notes [TUF in PIP -- implementation notes](https://docs.google.com/document/d/1Xqwoy0z0MyLh9eZHgSftozRB_sxjd1IbkIVtvolVkFI/edit)
+                *   Implementation [https://github.com/pypa/warehouse/pull/7488](https://github.com/pypa/warehouse/pull/7488)
+                    *   Celery queue/schedules
+                    *   Has their own tuf CLI
+            *   Notary
+                *   [Notary service architecture](https://github.com/theupdateframework/notary/blob/master/docs/service_architecture.md)
+                *   [https://github.com/theupdateframework/notary/blob/master/docs/command_reference.md](https://github.com/theupdateframework/notary/blob/master/docs/command_reference.md)
+                *   Does not have recent releases
+            *   We should just build our own.
+        *   Thinking about building a daemon to react to file presence in S3 or other notification to begin signing. 
+#### Agenda Sept. 9
+Stand up:
+*   DTS: Test fixtures are largely working with the python library
+    *   Still need to work on the delegation component
+    *   Linked in Slack to a Go implementation including the CLI for TUF as well
+    *   The interface is 'repository tool' with just about 1 to 1 
+    *   Today: 
+        *   Continue working on the delegation support for the test fixtures 
+            *   This means we may need to review/change how we interact wit the new fixtures
+*   Ted & Peter: Working on making classes for the meta data
+    *   Created a pull request against Mike's existing PR #18 for 2.1 and 2.3
+    *   Made classes for json decoded metadata - using symfony library validator for role and key storage
+    *   Today: 
+        *   Continue working on the metadata for json decode 
+*   Jess: Was reviewing blockers for PR
+    *   Implemented change for documentation - has an open PR
+    *   Reviewed the PR that Ted made with documentation about relationship to the spec
+    *   Today:
+        *   Ready now to review PR 18 for consistency and conformity to the workflow
+        *   File issues for anything remaining
+*   Neil: No real time to spend on the infra implementation today
+    *   Have time today to work through it.
+*   Lucas: Joining as of today
+    *   Just reviewed the changes for coding standards PR - approved and merged
+    *   Definitely interested in the Composer discussion 
+    *   Keeping up to speed on what's going on
+*   Alex: Has been out this week 
+    *   Maybe we can schedule something a couple hours from 
+*   Mike:
+    *   Composer discovery yesterday
+        *   Package discovery process also concerned with TUF 
+    *   Yesterday: 
+        *   Working on line-by-line implementation
+    *   Today: 
+        *   Continuing with that today
+#### Agenda Sept. 8
+
+**Current progress: **
+
+*   Pull requests up through workflow steps 2.2, 2.3 - #18 - needs review by Jess? Might be ready for merge 
+    *   We have unit tests but not functional tests for this PR 
+    *   Ted has started a branch locally to add functional tests (may need to do by manipulating our fixtures) 
+    *   Mike: We should probably bite the bullet and write the Python to generate test fixtures 
+        *   Who is Python familiar lately? 
+            *   David has used it extensively
+*   We need to regenerate test fixtures with the Python API
+    *   When we attempted to regenerate fixtures with delegation using the CLI tool there were some issues. 
+    *   The CLI tool is pre-release software.
+*   Jess: Worked on coding standards things, looked at the documentation PR, will look at PR #18 
+*   Considerations for Composer and PHP TUF for autoupdates
+    *   Need to be able to do metadata discovery without using HTTPS - should be able to write a plugin that can do this, if it's not supported directly by Composer 2
+    *   However, we should be aware that we might be able to do something from a Drupal and Technical perspective that is great, but not necessarily
+        *   Can we find someone to pair with David on this? 
+            *   We don't necessarily need the client library *done* in order to work on this - and it'd be better to discover this sooner than later.
+            *   Mike might be open to trying to work on this. 
+
+**How much time do folks have this sprint, and what are folks working on?**
+
+
+
+*   Ted has this full week
+    *   Like Mike's idea below about the refactor of json decode
+    *   Implement other happy-path steps - don't think we need the delegation fixtures for the immediate next steps. 
+*   Mike available for the full contribution days
+    *   A few things could do:
+        *   Implementing more detailed workflow from spec
+        *   Right now all our representations of metadata - json decode, associative array - do a more structured transformation into a class with known typed properties - biggish refactor. ← Jess agrees 
+*   Jess available for most of the next three days - committer meeting early on Thursday morning. 
+    *   Community and internal autoupdates meetings 
+    *   Security release wrangling for next week - but can mostly leave that for Friday
+    *   Focus: 
+        *   Wanted to reread the spec fully again
+        *   In addition to merging step 2, we're also still missing a couple bits of step 1 
+            *   Need to make decision about where to produce errors - checker itself should throw exception, decide how to do exception handling 
+*   David fully available for this project, other than for about three hours here and there. 
+    *   Very flexible about what to dive into
+        *   Python work on test fixtures for TUF
+        *   Could also work on bootloader concepts
+            *   Per Ted: If we do this, lets include Alex 
+                *   Alex does have a few meetings that might take half time but could rejoin later in the afternoon
+        *   Need to verify Composer 2 support for metadata discovery in a non-https manner, either natively or via a new plugin
+*   Neil available roughly half-time - definitely feeling the catch up from holiday weekend already today - hopefully more time tomorrow and thursday
+    *   Main thing to do - start thinking about transforming the server-side diagram into actual server side services. 
+*   Tim availability not totally clear - getting caught up after a week of vacation
+    *   Will try to be available to listen in as much as possible and take notes on progress
+    *   Will likely publish the collaboration blog shortly
+    *   Will work with Neil on scope of the server-side work. 
+*   Peter trying to carve out time in the next couple afternoons
+    *   Did get too much in the first pass
+    *   Just interested in moving things forward on the client implementation in php
+    *   Mike - may go off in another direction by envisioning the composer integration side - 
+        *   That leaves a lot of the other phptuf client work: 
+            *   Draft PR #28 - Workflow Step 3 Work in progress
+                *   TUF spec: [https://github.com/theupdateframework/specification/blob/draft/tuf-spec.md#5-detailed-workflows](https://github.com/theupdateframework/specification/blob/draft/tuf-spec.md#5-detailed-workflows)
+            *   Doing lots of stuff with associative arrays - we're json decoding all into associative arrays - so make those classes with known types and structure and stuff. 
 
 
 ## Sprint 1: August 3-7, 2020 ##
