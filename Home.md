@@ -16,7 +16,7 @@
 * PHP-TUF Contribution Week #3 - Day 4 Part 1 - Stand up: 
     * https://youtu.be/W2rkh6asyQ4 
 * PHP-TUF Contribution Week #3 - Day 4 Part 2 - Server-Side: 
-    * TBD
+    * https://youtu.be/MDwBt890ffE
 
 
 ### Meeting minutes
