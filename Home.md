@@ -21,6 +21,137 @@
 
 ### Meeting minutes
 
+#### Agenda Nov. 13 - server side
+
+*   Neil: Do I remember - is Typo3 going to do the package signing on the server side for delivery, or the signing 
+    *   Benni: We do have release managers doing individual signing, but we would want signed delivery artifacts as well
+    *   Benni: question - are we talking about signing tar.gz and .zip or just the Composer side? 
+        *   We want php-tuf to be agnostic to what it is signing
+        *   However Drupal's use-case will be primarily be at least 50%+ Composer usecase
+    *   Benni: The whole Composer thing may ultimately be more complicated because of the third party libraries
+        *   But in general - focus on signing the first-party tar.gz and zip files - and then do zip files afterwards. 
+        *   However the Composer plugin method for validating packages 
+            *   Eventually we would really love to have this go upstream. 
+            *   PHP-Tuf can keep work for independent use-cases - and hopefully Composer adopts and handles some third parties
+            *   In the meantime, we might send a packagist proxy - but that's not something we won't have to maintain long term
+                *   Benni: 
+                    *   Did you ever look into the packagist proxy stuff? 
+                    *   I've worked with Packagist API - but not sure what would need to be changed to build 
+                *   David: 
+                    *   Looked into the lambda repository roll-up with a proxy - less confident in ability to sign with a proxy. 
+                    *   Without breaking the spec and have clients send hints to the server, it looks hard to do on-demand lazy signing of third party.
+                    *   We could look at mirroring the packagist data or meta-data and signing - technically we should probably signing both. Could proxy the file content itself - and cache that - without having to keep the zips… 
+                    *   Either way, we need to know the hashes of the zips in the repos to publish
+                    *   It may be possible to use the API to get the initial packagist data for all packages - and then freshen the local metadata proxy/mirror/thing
+*   First party signing implementation for server-side: 
+    *   Benni: 
+        *   The doable part for us is to have it working for our zipfile strategy
+            *   Just plain zip files not Composer delivered. 
+                *   David: That should hopefully be relatively straightforward. 
+        *   Last time - tried running the python implementation to try and sign some artifacts - didn't get past the python dependencies. 
+            *   David: I think the python implementation may be built around Python 3. We are doing test fixture generation on 3.9 
+                *   First we had to update local python on all our Macs ;) 
+        *   The client side looks far enough along that it is probably ready to support testing the 
+    *   Neil: 
+        *   Drupal.org doesn't have an implementation up yet, because we have a much more complicated online signing set up with lots of contributed modules to manage. 
+        *   David recommends: Don't use TUF CLI, use light wait scripting around repository tool 
+            *   Import repository_tool 
+            *   What I would do for your case, Benni - get the right python scripts to do what you want. 
+            *   Benni: 
+                *   I do need to think the way that things are currently located on our servers, and where we execute this stuff - plus need to get the root signing going. 
+                *   Then a matter of writing python scripts. 
+                    *   David: Script could pretty much just read the parameters from python and pass to repository_tool 
+    *   Benni/David:
+        *   In the end, our roadmap may overlap a lot as far as a package manager for end-users
+        *   Jess: Many of the steps you still need to do for Composer transition we have probably had to try to solve in Drupal - so please borrow our examples! 
+*   What about the A/B bootloader?
+    *   xjm: Right now we have a less complex alternative to use a Composer plugin to do this rather than a full A/B bootloader.
+    *   Benni: For a long time we've been running multiple codebases using the symlink strategy - although not yet through the GUI. 
+    *   xjm: Something to revisit later, ultimately 
+*   Future work: 
+    *   We could do a complete week-long sprint just on solving the proxy signing problem 
+    *   Let's make progress on first party signing and pitching it to upstream Composer folks **before ** we try to solve this problem. Hopefully Composer will upstream it and we won't have to do this. 
+
+
+## Agenda Nov. 13 - stand up
+
+
+
+*   Ted: 
+    *   Still working on the target downloading and verification PR
+        *   Problem with merge with new fixtures
+            *   One issue may just be expectation change? 2 vs. 3
+            *   The other file is saying target file is not properly signed? 
+                *   Need troubleshooting
+                *   Will pair with @dts 
+        *   Will do some more validation - looks like there's another step in the spec
+    *   For the week: 
+        *   Primarily focused on the target management portion of the spec
+    *   Next steps:
+        *   Rest of the spec
+        *   Looking at the classes for understanding how to reproduce fixtures 
+*   David: 
+    *   Focused week on supporting testing
+        *   Started the week with fixtures being generating on the python script
+            *   Simple and complex and delegated pre-defined fixtures were what we had
+            *   Migrated these to running on github actions for generation, so the file generation doesn't produce the repo
+                *   The downside was brand new fixtures every test run.
+            *   Focused then on making fixture generation deterministic 
+                *   About 99% of the way - a few implementation details that can change based on what platform you run it on.
+                *   So definitely the same from run to run on same platform. 
+            *   Also refactored tests so that to build out a new fixture we can do so with minimal definition. 
+        *   Today: 
+            *   Work with Ted on testing
+            *   Expanding fixtures for more happy and sad paths
+*   Adam: 
+    *   Focused week: 
+        *   Delegated tasks to get up to speed on this project
+            *   PR reviews 
+            *   Working on two github issues - 60/61
+                *   Need to solve existential questions about what kinds of exceptions there are and how we want to handle them.
+                *   Did open a PR - can remove a few exceptions - from public methods not called.
+                *   Do have to decide what we consider a TUF exception vs. not a TUF exception. 
+                    *   Maybe chat chat about with David and Mike 
+            *   As far as getters for various meta-data things
+                *   There's already places where we've added some methods we wound up not using
+                *   Think we should focus on adding some getters where we need them
+                *   David: We're straddling a bit of a line where we're creating this not just for Drupal's library, but for PHP tough in general. 
+                *   Should be open to things in this library that are not things we're consuming. 
+                *   @TODO: we should consider 
+        *   Today: 
+            *   Did actually open a PR with unit test coverage for the file storage class
+*   Jess: 
+    *   Overall trajectory: 
+        *   Someone interrupted with externalities
+        *   Discovered plan to add header links to php-tuf is causing some word wrap changes, making it hard to review
+        *   Want to go back to the primary goal of the best way to describe the spec in our code comments. 
+            *   Might go to parts of the existing updater that's not in progress yet
+    *   Today: 
+        *   Want to finish that PR, and will read the contribution guidelines
+        *   Want to chat with Benni in two hours
+*   Alex: 
+    *   Overall trajectory: 
+        *   Intrigued about the discussion about using Composer plugin working directory instead of A/B bootloader
+        *   Looked at architecture of Composer plugin
+            *   A little bit worried that catching all the elements of subclassing and reimplementing a plugin might be brittle. 
+            *   Nice alternative to having an A/B bootloader (certainly at least for now) 
+        *   Another alternative: 
+            *   Have a Composer plugin restart Composer pointing to a different path - could make sure everything got reinitialized 
+                *   That begins to look like - maybe we should start doing it outside of Composer. 
+        *   For now: going to keep proceeding with the plugin
+            *   Jess: maybe not this week, but later could we do some sort of demo what each of these methods would imply in terms of pros and cons. 
+            *   Ted: The brittleness worries me around path management, particularly if there are other plugins that access some of this path info. 
+                *   David: Some things can stay in the same place, cache dir, other scratch dirs, composer.json src - mostly it's the write out that needs to change. 
+                *   Writable things that need location swap: Composer.json, composer.lock, everything being downloaded 
+*   Neil: 
+    *   Yesterday disappeared
+    *   Overall 
+        *   Investigated python server-side implementation
+        *   Go over with Benni at call later today. 
+*   Ted/Lucas
+    *   Have a session at DrupalCon Europe!
+    *   We should coordinate about turning this into a panel discussion, or at least in supporting the content of this session. 
+
 
 ## Sprint 2: September 8-10, 2020 ##
 
