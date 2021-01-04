@@ -12,12 +12,12 @@
 * @drumm: Still in the planning phase for server-side - but waiting on the understanding about the signing and validation of meta-data per above. 
 
 ### Next steps: 
+* Finalize the question about meta-data signing
 * Regroup with @effulgentsia about signing targets/providing signatures for third party dependencies. 
 * Composer plugin work - some work can be done, but will also run into the blocker on what is being signed.
 
 ### Discussion session recordings
 * TBA
-
 
 
 ### Meeting minutes
