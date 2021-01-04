@@ -7,6 +7,13 @@
 ## Sprint 4: Dec 28-Jan 6, 2021 ##
 
 ### Recap
+* Checking with TUF project reps about signing and validation of meta-data vs. just signing and validating the downloads.
+* Only one outstanding pull request, which @tedbow is reviewing.
+* @drumm: Still in the planning phase for server-side - but waiting on the understanding about the signing and validation of meta-data per above. 
+
+### Next steps: 
+* Regroup with @effulgentsia about signing targets/providing signatures for third party dependencies. 
+* Composer plugin work - some work can be done, but will also run into the blocker on what is being signed.
 
 ### Discussion session recordings
 * TBA
