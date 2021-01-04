@@ -21,7 +21,9 @@
 
 ### Discussion session recordings
 * AutoUpdates/PHP-TUF Contribution Week Meeting - Dec 28, 2020 - Meeting #001 - https://youtu.be/n6rOLoXzeqI
-* 
+* AutoUpdates/PHP-TUF Contribution Week Meeting - Dec 29, 2020 - Meeting #001 - https://youtu.be/B5SBd32iikU
+* AutoUpdates/PHP-TUF Contribution Week Meeting - Dec 30, 2020 - Meeting #001 - https://youtu.be/0N2YyEp1cPQ
+* AutoUpdates/PHP-TUF Contribution Week Meeting - Jan 4, 2021 - Meeting #001 - https://youtu.be/TQgGyeC1Ww8
 
 
 ### Meeting minutes
