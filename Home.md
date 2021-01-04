@@ -11,6 +11,9 @@
 * Only one outstanding pull request, which @tedbow is reviewing.
 * @drumm: Still in the planning phase for server-side - but waiting on the understanding about the signing and validation of meta-data per above. 
 
+   * General consensus, it's never possible to have absolutely everything signed (custom repositories and custom code) 
+   * Questionable whether we provide signatures for third party dependencies even as a proxy - provides one level of confidence, but not control over those releases in their actual source. 
+
 ### Next steps: 
 * Finalize the question about meta-data signing
 * Regroup with @effulgentsia about signing targets/providing signatures for third party dependencies. 
