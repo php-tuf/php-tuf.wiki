@@ -20,7 +20,8 @@
 * Composer plugin work - some work can be done, but will also run into the blocker on what is being signed.
 
 ### Discussion session recordings
-* TBA
+* AutoUpdates/PHP-TUF Contribution Week Meeting - Dec 28, 2020 - Meeting #001 - https://youtu.be/n6rOLoXzeqI
+* 
 
 
 ### Meeting minutes
