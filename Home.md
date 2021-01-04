@@ -4,6 +4,21 @@
 
 # PHP-TUF contribution meeting and sprint history
 
+## Sprint 4: Dec 28-Jan 6, 2021 ##
+
+### Recap
+
+### Discussion session recordings
+* TBA
+
+
+
+### Meeting minutes
+
+#### TBA
+
+
+
 ## Sprint 3: November 10-14, 2020 ##
 
 ### Recap
