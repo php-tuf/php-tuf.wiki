@@ -10,9 +10,10 @@
 * Checking with TUF project reps about signing and validation of meta-data vs. just signing and validating the downloads.
 * Only one outstanding pull request, which @tedbow is reviewing.
 * @drumm: Still in the planning phase for server-side - but waiting on the understanding about the signing and validation of meta-data per above. 
-
    * General consensus, it's never possible to have absolutely everything signed (custom repositories and custom code) 
    * Questionable whether we provide signatures for third party dependencies even as a proxy - provides one level of confidence, but not control over those releases in their actual source. 
+* We are now agreed that signing even the third party libraries is essential to preserving the 'last mile' of the trust chain - however, we need to communicate what and why we're doing very carefully. We're not taking over the integrity of any project owner's release process, it's about the integrity of the distribution chain. (For example, using symfony, there is precedent for 'secondary signatures': https://koji.fedoraproject.org/koji/buildinfo?buildID=1634309 <-- redhat signs symfony packages as part of distribution chain) 
+* When it comes to the actual transport, we debated an event based vs an HTTP downloader that can directly substitute tuf for tls essentially - and are leaning heavily towards the HTTP downloader solution.
 
 ### Next steps: 
 * Finalize the question about meta-data signing
