@@ -20,8 +20,9 @@
    * Then able to offer from the light-mirror
    * Not limited to Drupal-specific
 * Re: actually using PHP-TUF together with Composer - two problem spaces:
-   * @mbaynton and maybe now @tedbow have been looking at the actual HTTP downloading to respect tuf and specific roots
+   * @mbaynton and maybe now @tedbow have been looking at the actual HTTP downloading to respect TUF and specific roots
    * @effulgentsia has been looking at the actual application of the updates, and the logic of what to update and what to block updates on. (exclusion lists, etc) 
+      * @dts - perhaps defining an htaccess like file for this for directory understanding/exclusion lists/etc
  
 
 ### Next steps: 
@@ -35,6 +36,7 @@
 * AutoUpdates/PHP-TUF Contribution Week Meeting - Dec 30, 2020 - Meeting #003 - https://youtu.be/0N2YyEp1cPQ
 * AutoUpdates/PHP-TUF Contribution Week Meeting - Jan 4, 2021 - Meeting #004 - https://youtu.be/TQgGyeC1Ww8
 * AutoUpdates/PHP-TUF Contribution Week Meeting - Jan 5, 2021 - Meeting #005 - 
+* AutoUpdates/PHP-TUF Contribution Week Meeting - Jan 6, 2021 - Meeting #006 - 
 
 ### Meeting minutes
 
