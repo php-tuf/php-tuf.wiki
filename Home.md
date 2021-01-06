@@ -19,6 +19,9 @@
    * If it doesn't have it, enqueues a job to get from packagist and sign it, and set up a freshening process to keep it updated
    * Then able to offer from the light-mirror
    * Not limited to Drupal-specific
+* Re: actually using PHP-TUF together with Composer - two problem spaces:
+   * @mbaynton and maybe now @tedbow have been looking at the actual HTTP downloading to respect tuf and specific roots
+   * @effulgentsia has been looking at the actual application of the updates, and the logic of what to update and what to block updates on. (exclusion lists, etc) 
  
 
 ### Next steps: 
