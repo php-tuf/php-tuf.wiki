@@ -22,7 +22,8 @@
 * Re: actually using PHP-TUF together with Composer - two problem spaces:
    * @mbaynton and maybe now @tedbow have been looking at the actual HTTP downloading to respect TUF and specific roots
    * @effulgentsia has been looking at the actual application of the updates, and the logic of what to update and what to block updates on. (exclusion lists, etc) 
-      * @dts - perhaps defining an htaccess like file for this for directory understanding/exclusion lists/etc
+      * @dts - perhaps defining an .htaccess like file for this for directory understanding/exclusion lists/etc
+      * On the subject of namespacing: For now, using personal namespaces for proof of concept is fine, ultimately lets put more final versions under the php-tuf namespace (but separate repo) - and consider later if we want to put under a Drupal specific namespace (for now, we're still creating essentially generic useful PHP code) 
  
 
 ### Next steps: 
