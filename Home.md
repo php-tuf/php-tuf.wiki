@@ -26,8 +26,12 @@
               * Time 1 - Packages A and B - our mirror reflects that
               * Time 2 - Package A and B both update, but if our mirror is single worker, it may update A, and then be caught before updating B
        * Probably would need to consider marking our mirror 'dirty' and then queueing a catch up process to regain consistency with the tip of Packagist changes. 
+       * Consider exploring TUF 'map' files, no example in reference implementation, but may be helpful for enforcing an order of dependency resolution. 
+          * You can say use these to say - once you've looked for this in the Drupal namespace, do *not* fall back to any other namespace
 
 ### Next steps: 
+ * 
+ * 
 
 ### Recording: 
 
