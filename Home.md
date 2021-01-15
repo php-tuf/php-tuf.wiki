@@ -28,6 +28,8 @@
        * Probably would need to consider marking our mirror 'dirty' and then queueing a catch up process to regain consistency with the tip of Packagist changes. 
        * Consider exploring TUF 'map' files, no example in reference implementation, but may be helpful for enforcing an order of dependency resolution. 
           * You can say use these to say - once you've looked for this in the Drupal namespace, do *not* fall back to any other namespace
+* Per @tedbow - want to understand how delegations created in spec section 5.4.5 are downloaded, it isn't really explicit in the spec definition
+   * @TrishankatDataDog: Here's a good example to follow: https://github.com/trishankatdatadog/tuf-on-a-plane/blob/ee8049a63ea439d72509f6e876eef08fb50c6ab1/src/tuf_on_a_plane/repository.py#L319-L403
 
 ### Next steps: 
  * 
