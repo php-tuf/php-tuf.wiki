@@ -25,6 +25,7 @@
           * Need to consider how packages depend on each other: 
               * Time 1 - Packages A and B - our mirror reflects that
               * Time 2 - Package A and B both update, but if our mirror is single worker, it may update A, and then be caught before updating B
+       * Probably would need to consider marking our mirror 'dirty' and then queueing a catch up process to regain consistency with the tip of Packagist changes. 
 
 ### Next steps: 
 
