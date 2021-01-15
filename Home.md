@@ -2,6 +2,16 @@
 * [Drupal.org + TUF Signing architecture diagram](https://docs.google.com/drawings/d/1dtcGZ6VTy8Q34pGfy72ioJpkCPfKz6yzgBPdjr3UjhA/edit)
 * [DTS initial proposal for PHP-TUF](https://docs.google.com/document/d/1Kbe_0wtvD6DN2KbPB3sXmfN6KAXen6MJJtvuDfDRAYs/edit#heading=h.29ccxp82o0qz) 
 
+# TUF Maintainer + PHP-TUF Team
+## Knowledge Share #1: Jan 15, 2021 ##
+
+### Recap: 
+
+### Next steps: 
+
+### Recording: 
+
+
 # PHP-TUF contribution meeting and sprint history
 
 ## Sprint 4: Dec 28-Jan 6, 2021 ##
