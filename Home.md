@@ -6,6 +6,18 @@
 ## Knowledge Share #1: Jan 15, 2021 ##
 
 ### Recap: 
+* Trying to understand how to properly manage TUF validation for packages and metadata discovery for the Drupal specific use case, and want to compare this to how Python/PIP is implementing this. 
+* Some considerations in the PHP/Drupal space: 
+   * Dependency management for the PHP ecosystem is governed by Packagist and Composer 2 - which provides the primary json package index for the PHP ecosystem: https://packagist.org/packages.json
+   * In Drupal, we have our only wholly-owned Packagist endpoint at: https://packages.drupal.org/8/packages.json (individual package example: https://packagist.org/p2/drupal%2Fcore-recommended.json) 
+       * (This is partly because we have to translate Drupal's "project" structure into the "package" structure that Composer expects) 
+       * We can therefore provide TUF signing as part of our release packaging process for the Drupal ecosystem as we publish/refresh our packages.json file. 
+       * But Drupal cannot control and sign the wider PHP data
+* Because Composer 2 does not yet support TUF signing or validation, our proposal is to:
+    * Write a Composer plugin which replaces the httpd download process which currently validates with TLS, and instead validate via TUF
+    * However, in order to provide signatures and validation for the third party packages (from Packagist) we have to create our own lazy mirror of the packagist end-point and TUF sign it ourself. 
+    * To do that, we need to mirror TUF metadata, and refresh that mirror based on the atom-feed updates from Packagist. 
+* Per @TrishankatDataDog - this closely matches [PEP 458](https://www.python.org/dev/peps/pep-0458/)
 
 ### Next steps: 
 
