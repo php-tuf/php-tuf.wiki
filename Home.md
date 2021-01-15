@@ -33,12 +33,8 @@
 * Per @dts - We'd like to offer our conformance suite proposal to become part of the TUF organization itself, and ultimately do the same with the full php-tuf implementation. If we can confirm that we've written it enough to spec to be accepted, that will go a long way towards encouraging Composer/Packagist to accept this implementation and adopt it.
    * @TrishankatDataDog: In favor, but of course have to talk with the whole team - let's regroup in the channel. 
 
-### Next steps: 
- * 
- * 
-
 ### Recording: 
-
+ * https://youtu.be/ypzA3OmrqZQ 
 
 # PHP-TUF contribution meeting and sprint history
 
