@@ -18,6 +18,13 @@
     * However, in order to provide signatures and validation for the third party packages (from Packagist) we have to create our own lazy mirror of the packagist end-point and TUF sign it ourself. 
     * To do that, we need to mirror TUF metadata, and refresh that mirror based on the atom-feed updates from Packagist. 
 * Per @TrishankatDataDog - this closely matches [PEP 458](https://www.python.org/dev/peps/pep-0458/)
+    * Some considerations:
+       * When doing a lazy-mirror need to make sure the different pieces of packages.json metadata don't get out of sync with each other.
+          * Using a singular worker in the queue for the freshening 
+          * We can't get an atomic snapshot from packagist - but we can start with leaf data and pull up to the root last during the update. Worst case, any dsync would break rather than provide insecurity (but really need to think this through more) 
+          * Need to consider how packages depend on each other: 
+              * Time 1 - Packages A and B - our mirror reflects that
+              * Time 2 - Package A and B both update, but if our mirror is single worker, it may update A, and then be caught before updating B
 
 ### Next steps: 
 
