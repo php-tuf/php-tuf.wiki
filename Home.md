@@ -2,6 +2,11 @@
 * [Drupal.org + TUF Signing architecture diagram](https://docs.google.com/drawings/d/1dtcGZ6VTy8Q34pGfy72ioJpkCPfKz6yzgBPdjr3UjhA/edit)
 * [DTS initial proposal for PHP-TUF](https://docs.google.com/document/d/1Kbe_0wtvD6DN2KbPB3sXmfN6KAXen6MJJtvuDfDRAYs/edit#heading=h.29ccxp82o0qz) 
 
+# AutoUpdater
+## "Lazy Mirror" architecture: Feb 5, 2021 ##
+
+* Notes and recording on Drupal.org issue: https://www.drupal.org/project/automatic_updates/issues/3196909
+
 # TUF Maintainer + PHP-TUF Team
 ## Knowledge Share #1: Jan 15, 2021 ##
 
