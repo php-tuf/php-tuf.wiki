@@ -1,3 +1,6 @@
+# Notes
+Currently, the only key type supported by PHP-TUF is `ed25519` (elliptic-curve). See https://ed25519.cr.yp.to/
+
 # Resources
 * [Drupal.org + TUF Signing architecture diagram](https://docs.google.com/drawings/d/1dtcGZ6VTy8Q34pGfy72ioJpkCPfKz6yzgBPdjr3UjhA/edit)
 * [DTS initial proposal for PHP-TUF](https://docs.google.com/document/d/1Kbe_0wtvD6DN2KbPB3sXmfN6KAXen6MJJtvuDfDRAYs/edit#heading=h.29ccxp82o0qz) 
